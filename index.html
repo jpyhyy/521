@@ -29,13 +29,36 @@
             margin: 0 auto;
         }
 
-        /* 移动端隐藏左右悬浮栏 */
-        @media (max-width:768px) {
-            .left-slogan,.right{display: none !important;}
-            body{padding-top: 120px !important;}
+        /* ========== 移动端适配：整体缩小、图片自适应 保留所有元素 ========== */
+        @media (max-width: 768px) {
+            /* 整体页面缩放 */
+            body {
+                transform: scale(0.92);
+                transform-origin: top center;
+                padding-top: 60px;
+            }
+            /* 所有图片自动缩小 */
+            img {
+                max-width: 100% !important;
+                height: auto !important;
+            }
+            /* 轮播图、banner 自适应 */
+            .banner, #banne {
+                height: auto !important;
+                aspect-ratio: 16/9;
+            }
+            /* 产品卡片自适应缩小 */
+            .product-card {
+                flex: 1 1 220px;
+                max-width: 260px;
+            }
+            /* 字体整体微调 */
+            html {
+                font-size: 14px;
+            }
         }
 
-        /* ========== 左侧悬浮宣传语（新增） ========== */
+        /* ========== 左侧悬浮宣传语 ========== */
         .left-slogan {
             position: fixed;
             left: 20px;
@@ -82,8 +105,7 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
             display: flex;
             align-items: center;
-            padding: 10px 20px;
-            flex-wrap: wrap;
+            padding: 0 20px;
         }
         .nav-logo {
             height: 50px;
@@ -93,15 +115,12 @@
             display: flex;
             justify-content: center;
             flex: 1;
-            flex-wrap: wrap;
         }
         nav ul {
             list-style: none;
             display: flex;
             padding: 0;
             margin: 0;
-            flex-wrap: wrap;
-            justify-content: center;
         }
         nav ul li {
             position: relative;
@@ -111,11 +130,10 @@
             display: block;
             color: #333;
             text-decoration: none;
-            padding: 0.6rem 0.8rem;
+            padding: 1rem 1.2rem;
             font-weight: 500;
             transition: all 0.3s ease;
             border-radius: 50px;
-            font-size: 14px;
         }
         nav ul li a:hover {
             background: linear-gradient(90deg, #ff4d4f, #ff7875);
@@ -161,7 +179,7 @@
             border: 2px solid #feafcf;
             display: flex;
             border-radius: 5px;
-            margin-top: 10px;
+            float: right;
         }
         .search input{
             width: 160px;
@@ -181,8 +199,8 @@
         /* ========== Banner区域 ========== */
         .banner {
             position: relative;
-            height: 400px;
-            max-width: 100%;
+            height: 500px;
+            max-width: 1000px;
             border-radius: 20px;
             margin: 2rem auto;
             overflow: hidden;
@@ -359,8 +377,8 @@
 
         /* ========== 轮播图 ========== */
         #banne{
-            max-width: 100%;
-            height: 300px;
+            max-width: 900px;
+            height: 500px;
             margin: 50px auto;
             border: 0;
             position: relative;
@@ -375,8 +393,8 @@
         }
         #banne a{
             background-color: rgba(186, 186, 186, 0.5);
-            width: 40px;
-            height: 40px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -385,15 +403,15 @@
             text-decoration: none;
             position: absolute;
             top: 50%;
-            margin-top: -20px;
+            margin-top: -25px;
             cursor: pointer;
             z-index: 10;
         }
         #banne a:hover{
             background-color: rgba(186, 186, 186, 1);
         }
-        .prev{ left: 10px; }
-        .next{ right: 10px; }
+        .prev{ left: 20px; }
+        .next{ right: 20px; }
         #button{
             display: flex;
             width: 100px;
@@ -492,7 +510,7 @@
             transform: translateX(5px);
         }
 
-        /* ========== 右侧悬浮栏（优化交互） ========== */
+        /* ========== 右侧悬浮栏 ========== */
         .right{
             position: fixed;
             right: 0;
@@ -519,7 +537,6 @@
             cursor: pointer;
             transition: all 0.3s ease;
         }
-        /* 右侧悬浮栏 hover 交互 */
         .right li:hover {
             transform: translateX(-8px);
             background: #fff;
@@ -532,7 +549,6 @@
         .right li:hover .info {
             color: #fff;
         }
-        /* 每个按钮单独配色 */
         .right li:nth-child(1):hover { background: #ff4d4f; }
         .right li:nth-child(2):hover { background: #1890ff; }
         .right li:nth-child(3):hover { background: #722ed1; }
@@ -556,8 +572,7 @@
             max-width: 1200px;
             margin: 60px auto;
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
             gap: 15px;
             padding: 30px;
@@ -565,7 +580,7 @@
             border-radius: 20px;
         }
         .black-bg-container .food{
-            flex: 1 1 280px;
+            flex: 1;
             height: auto;
             min-height: 420px;
             background-color: pink;
@@ -581,7 +596,7 @@
         .food:nth-child(2) { background-color: rgba(255, 74, 74, 0.3); }
         .food:nth-child(3) { background-color: rgba(255, 168, 51, 0.3); }
         .food:nth-child(4) { background-color: rgba(255, 217, 51, 0.3); }
-        .food:nth-child(5) { background-color: rgba(77, 232, 92, 0.3); }
+        .food:nth-child(5) { background-color: rgba77, 232, 92, 0.3); }
         .food:nth-child(6) { background-color: rgba(87, 177, 255, 0.3); }
 
         .food img{
@@ -601,7 +616,6 @@
             color: #555;
         }
 
-        /* hover 依次浮现 */
         .black-bg-container:hover .food:nth-child(1) {
             transition-delay: 0s;
             opacity: 1;
@@ -788,7 +802,7 @@
 </head>
 <body>
 
-    <!-- 左侧悬浮宣传语（新增） -->
+    <!-- 左侧悬浮宣传语 -->
     <div class="left-slogan">
         <div class="slogan-item">陪你的酸酸甜甜</div>
         <div class="slogan-item">懂你的可可爱爱</div>
@@ -860,9 +874,10 @@
                 </li>
             </ul>
         </div>
+        <!-- 搜索框绑定点击事件 -->
         <div class="search">
-            <input type="text" placeholder="请输入商品"/>
-            <button class="iconfont icon-sousuo"></button>
+            <input type="text" id="searchInput" placeholder="请输入商品"/>
+            <button class="iconfont icon-sousuo" onclick="searchToShop()"></button>
         </div>
     </nav>
 
@@ -984,7 +999,7 @@
             </div>
         </div>
 
-        <!-- 人气榜单 → AD钙各口味销量榜 -->
+        <!-- 人气榜单 -->
         <div class="container" id="rank">
             <h2 class="section-title">AD钙口味销量榜单</h2>
             <div class="rank-section">
@@ -1068,7 +1083,7 @@
         </div>
     </div>
 
-    <!-- ====================== 选购页面 ====================== -->
+    <!-- 选购页面 -->
     <div class="shop-page" id="shop-page">
         <div class="container">
             <button class="back-btn" onclick="goBack()">返回首页</button>
@@ -1143,7 +1158,16 @@
     </footer>
 
     <script>
-        // 右侧悬浮栏提示（新增交互）
+        // 搜索框点击跳转到选购页
+        function searchToShop(){
+            // 不管输入什么，点击搜索直接跳商品选购页
+            document.getElementById('main-page').style.display = 'none';
+            document.getElementById('shop-page').style.display = 'block';
+            // 清空输入框可选
+            document.getElementById('searchInput').value = '';
+        }
+
+        // 右侧悬浮栏提示
         function showTip(name) {
             alert(name + ' 功能即将上线，敬请期待～');
         }
@@ -1212,22 +1236,19 @@
         }
         autoPlay();
 
-        // ====================== 购物车功能（升级版：数量、总价、加减） ======================
+        // 购物车功能
         let cart = [];
 
-        // 跳选购页
         function goShop() {
             document.getElementById('main-page').style.display = 'none';
             document.getElementById('shop-page').style.display = 'block';
         }
 
-        // 返回首页
         function goBack() {
             document.getElementById('shop-page').style.display = 'none';
             document.getElementById('main-page').style.display = 'block';
         }
 
-        // 加入购物车（去重）
         function addCart(name, price) {
             const has = cart.find(item => item.name === name);
             if (has) {
@@ -1239,7 +1260,6 @@
             alert(name + ' 已加入购物车！');
         }
 
-        // 渲染购物车 + 计算总价
         function renderCart() {
             let list = document.getElementById('cart-list');
             let total = document.getElementById('cart-total');
@@ -1267,38 +1287,4 @@
                     <div class="cart-item-num">
                         <button class="num-btn" onclick="changeNum(${i},-1)">-</button>
                         <span>${item.num}</span>
-                        <button class="num-btn" onclick="changeNum(${i},1)">+</button>
-                    </div>
-                    <button onclick="delCart(${i})" style="background:#ff4d4f;color:white;border:none;padding:3px 6px;border-radius:4px;cursor:pointer;">删除</button>
-                `;
-                list.appendChild(div);
-            });
-        }
-
-        // 修改数量
-        function changeNum(i, n) {
-            cart[i].num += n;
-            if (cart[i].num <= 0) {
-                cart.splice(i, 1);
-            }
-            renderCart();
-        }
-
-        // 删除单个
-        function delCart(i) {
-            cart.splice(i, 1);
-            renderCart();
-        }
-
-        // 清空购物车
-        function clearCart() {
-            if (confirm('确定清空购物车吗？')) {
-                cart = [];
-                renderCart();
-            }
-        }
-
-        renderCart();
-    </script>
-</body>
-</html>
+                        <button class="num-btn" onclick="changeNum(${i
